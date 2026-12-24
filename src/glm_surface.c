@@ -1268,7 +1268,9 @@ void do_surface_thermodynamics(int jday, int iclock, int LWModel,
         AED_REAL rainvol = MAX( MetData.Rain,zero )
                              * (noSecs / SecsPerDay) * Lake[surfLayer].LayerArea;
 
-        AED_REAL snowvol = MAX( MetData.Snow,zero ) * (1./10.)
+        // Rain > 0 on a day with Snow: Rain is the snow's water equivalent, as in the ice branch above
+        // (Snow = depth), so the snow is already in rainvol; upstream added it a second time.
+        AED_REAL snowvol = (MetData.Rain > 0.0) ? 0.0 : MAX( MetData.Snow,zero ) * (1./10.)
                              * (noSecs / SecsPerDay) * Lake[surfLayer].LayerArea;
 
         SurfData.dailyEvap += evapvol;
