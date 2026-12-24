@@ -825,7 +825,11 @@ static int insert_inflow(int k, //# Inflow parcel counter
             flag = TRUE;
 
         if ( flag ) { //#Insert inflow parcel and re-calculate cumulative volumes, then return to do_inflows
-            einff += Inflow_Energy/Inflow_time;
+            /* Inflow_Energy is already a rate (W: density excess x g x drop x flow in m3/s) and do_deep_mixing
+             * uses einff as the daily-mean power of the plunging inflows. Dividing it by the travel time in
+             * days (Inflow_time <= 1) multiplied it by 1/Inflow_time: fast plumes got up to 100s of times the
+             * mixing power and warmed the hypolimnion (GLM4-AED3 patch GLM_inflow_energy_units). */
+            einff += Inflow_Energy;
             if (Layer == botmLayer) Lake[botmLayer].Vol1 = Lake[botmLayer].LayerVol;
             if (Layer != botmLayer) Lake[Layer].Vol1 = Lake[Layer-1].Vol1 + Lake[Layer].LayerVol;
             for (kk = Layer+1; kk <= surfLayer; kk++)
