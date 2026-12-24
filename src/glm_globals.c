@@ -150,6 +150,7 @@ AED_REAL coef_mix_shear = 0.2;  //# shear efficiency
 AED_REAL coef_mix_turb = 0.51;  //# unsteady effects
 AED_REAL coef_wind_stir = 0.23; //# wind stirring
 AED_REAL coef_mix_hyp = 0.5;    //# efficiency of hypolimnetic mixing
+AED_REAL hyp_min_diff = 0.0;    //# GLM4-AED3 patch (hyp_min_diffusivity): minimum eddy diffusivity below the surface layer (m2/s), 0 = off
 AED_REAL coef_mix_shreq = 1.0;  //# unsteady effects
 
 CLOGICAL non_avg = FALSE;

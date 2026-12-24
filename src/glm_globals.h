@@ -236,6 +236,7 @@ extern AED_REAL coef_mix_shear; //# shear efficiency
 extern AED_REAL coef_mix_turb;  //# unsteady effects
 extern AED_REAL coef_wind_stir; //# wind stirring
 extern AED_REAL coef_mix_hyp;   //# efficiency of hypolimnetic mixing
+extern AED_REAL hyp_min_diff;   //# GLM4-AED3 patch: minimum eddy diffusivity below the surface layer (m2/s)
 extern AED_REAL coef_mix_shreq; //# unsteady effects
 
 extern CLOGICAL non_avg;
