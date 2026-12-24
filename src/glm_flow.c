@@ -1000,6 +1000,9 @@ AED_REAL do_inflows()
                 //# Get layer number at submerged inflow level
                 for (Layer_subm = botmLayer; Layer_subm <= surfLayer; Layer_subm++)
                     if (Lake[Layer_subm].Height >= Inflows[iRiver].SubmHeight) break;
+                //# Water level below SubmHeight: use the surface layer (the loop ends one past it,
+                //# and that layer is not part of the lake, so the inflow would be lost)
+                if (Layer_subm > surfLayer) Layer_subm = surfLayer;
 
                 Lake[Layer_subm].Temp = combine(Lake[Layer_subm].Temp, Lake[Layer_subm].LayerVol, Lake[Layer_subm].Density,
                                                Inflows[iRiver].TemInf, (Inflows[iRiver].FlowRate*Inflows[iRiver].Factor),
