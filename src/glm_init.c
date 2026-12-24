@@ -134,6 +134,7 @@ void init_glm(int *jstart, char *outp_dir, char *outp_fn, int *nsave)
           { "coef_mix_shreq",    TYPE_DOUBLE,           &coef_mix_shreq       },
           { "coef_mix_KH",       TYPE_DOUBLE,           &coef_mix_KH          },
           { "coef_mix_hyp",      TYPE_DOUBLE,           &coef_mix_hyp         },
+          { "hyp_min_diff",      TYPE_DOUBLE,           &hyp_min_diff         },
           { "deep_mixing",       TYPE_INT,              &deep_mixing          },
           { "diff",              TYPE_DOUBLE|MASK_LIST, &mol_diffusivity      },
           { NULL,                TYPE_END,              NULL                  }

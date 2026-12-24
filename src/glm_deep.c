@@ -60,6 +60,7 @@ static AED_REAL z_sml;              //# thickness of the upper mixed layer
 static AED_REAL delz_n2sigma_sq;
 
 extern AED_REAL coef_mix_hyp;
+extern AED_REAL hyp_min_diff;
 
 #if DEBUGDEEP
 static int count = 0;
@@ -179,6 +180,15 @@ void do_deep_mixing()
         Lake[surfLayer].Epsilon = Lake[iTop].Epsilon;
         Lake[1].Epsilon = Lake[2].Epsilon;
         Lake[0].Epsilon = Lake[1].Epsilon;
+    }
+
+    //# GLM4-AED3 patch (hyp_min_diffusivity): background turbulence below the surface layer, like a
+    //  minimum turbulent kinetic energy in k-epsilon models (GOTM k_min). The Weinstock diffusivity above is
+    //  zero away from the thermocline, so coef_mix_hyp cannot reach the deep water. Off when hyp_min_diff = 0;
+    //  under ice the rule below still applies.
+    if (hyp_min_diff > 0.0) {
+        for (i = botmLayer; i <= iTop; i++)
+            if (Lake[i].Epsilon < hyp_min_diff) Lake[i].Epsilon = hyp_min_diff;
     }
 
     // Special case for epsilon under ice cover
