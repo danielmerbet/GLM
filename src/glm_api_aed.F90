@@ -363,6 +363,7 @@ SUBROUTINE api_set_glm_env()
    env(1)%depth         => depth
    env(1)%area          => layer_area   ! incremental area; cumulative theLake%LayerArea still available via 'area'
    env(1)%dz            => dz
+   env(1)%vol           => theLake%LayerVol   ! GLM4-AED3 patch (benthic_flux_volume): layer volumes for zone fluxes
 
    env(1)%temp          => temp
    env(1)%salt          => salt
