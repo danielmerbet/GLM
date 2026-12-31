@@ -195,7 +195,7 @@ SUBROUTINE api_copy_to_zone(aedZones, n_zones, wheights, x_cc, x_cc_hz, x_diag, 
 !
 !LOCALS
    INTEGER  :: zon, lev, a_zones
-   AED_REAL :: surf
+   AED_REAL :: surf, lay_bot, part_bot, zone_top
    INTEGER  :: zcount(n_zones)
    LOGICAL  :: w_zones
    INTEGER  :: i, sd
@@ -352,6 +352,28 @@ SUBROUTINE api_copy_to_zone(aedZones, n_zones, wheights, x_cc, x_cc_hz, x_diag, 
          aedZones(zon)%z_env%z_depth = surf
          aedZones(zon)%z_env%z_dz = surf - aedZones(zon-1)%z_env%z_height
       ENDIF
+   ENDDO
+
+   ! Volume of water in each zone (AED's 'layer_vol' in the zones): a layer that crosses a zone
+   ! boundary is shared in proportion to its thickness on either side; the top zone is open.
+   DO zon=1,n_zones
+      aedZones(zon)%z_env%z_vol = 0.
+   ENDDO
+   zon = 1 ; lay_bot = 0.
+   DO lev=1,wlev
+      IF ( wheights(lev) <= lay_bot ) CYCLE
+      part_bot = lay_bot
+      DO WHILE ( zon < n_zones )
+         zone_top = aedZones(zon)%z_env%z_height
+         IF ( wheights(lev) <= zone_top ) EXIT
+         aedZones(zon)%z_env%z_vol = aedZones(zon)%z_env%z_vol + &
+                          theLake(lev)%LayerVol * (zone_top - part_bot) / (wheights(lev) - lay_bot)
+         part_bot = zone_top
+         zon = zon + 1
+      ENDDO
+      aedZones(zon)%z_env%z_vol = aedZones(zon)%z_env%z_vol + &
+                          theLake(lev)%LayerVol * (wheights(lev) - part_bot) / (wheights(lev) - lay_bot)
+      lay_bot = wheights(lev)
    ENDDO
 
 END SUBROUTINE api_copy_to_zone
